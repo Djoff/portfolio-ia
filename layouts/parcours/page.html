@@ -6,6 +6,8 @@
     {{- if not (index $c $champ $l) }}{{ errorf "parcours : traduction manquante (%s, %s, %s)" $c.id $champ $l }}{{ end }}
   {{- end }}
 {{- end }}
+{{- /* data/parcours.yaml est écrit dans l'ordre chronologique ; la page affiche le plus récent en premier. */}}
+{{- $frise := collections.Reverse $chapitres -}}
 <header class="entete">
   <div class="entete__haut">
     <a class="retour" href="{{ site.Home.RelPermalink }}">← {{ site.Params.nom }}</a>
@@ -19,7 +21,6 @@
 </header>
 <main class="parcours">
   <section class="aujourdhui" aria-labelledby="aujourdhui">
-    <div class="aujourdhui__image">{{ partial "parcours/illustration.html" "ia" }}</div>
     <div class="aujourdhui__texte">
       <h2 id="aujourdhui">{{ T "parcours_aujourdhui" }}</h2>
       {{ .Content }}
@@ -30,12 +31,12 @@
     {{- /* Pictogramme unique : les dessins sont superposés, le CSS n'affiche que celui de l'époque à l'écran.
          Sans prise en charge par le navigateur, il reste caché et chaque chapitre montre son dessin. */}}
     <div class="frise__picto" aria-hidden="true">
-      {{- range $chapitres }}
+      {{- range $frise }}
       <div class="picto picto--{{ .id }}">{{ partial "parcours/illustration.html" .id }}</div>
       {{- end }}
     </div>
     <div class="frise__chapitres">
-    {{- range $chapitres }}
+    {{- range $frise }}
     <section class="chapitre" id="{{ .id }}" aria-labelledby="titre-{{ .id }}">
       <div class="chapitre__image">{{ partial "parcours/illustration.html" .id }}</div>
       <div class="chapitre__texte">

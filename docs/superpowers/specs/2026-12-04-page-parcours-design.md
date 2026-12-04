@@ -93,6 +93,10 @@ Après avoir vu la page, Geoffrey a demandé un seul pictogramme, fixé à côt�
 - Repli : navigateurs sans cette fonction (Firefox au moment de l'écriture) et personnes qui demandent moins d'animations (`prefers-reduced-motion`) : le pictogramme est caché et chaque chapitre montre son dessin, comme dans la première version.
 - Ajouter un chapitre demande aussi deux lignes dans `static/css/site.css` (son nom dans `timeline-scope` et ses deux règles) ; un test le vérifie.
 
+## Révision du 2026-12-04 : le plus récent en premier
+
+Après la mise en ligne, Geoffrey a choisi l'ordre d'un CV classique : la frise va d'aujourd'hui (« Cap sur l'IA ») à 1998. `data/parcours.yaml` reste écrit dans l'ordre chronologique ; le gabarit l'inverse (`collections.Reverse`). Le robot de l'en-tête « Aujourd'hui » est retiré : le pictogramme de la frise le montre juste en dessous.
+
 ## Période juillet 2024 – août 2025
 
 Les CV adaptés la présentent comme « Développement de compétences », sans parler d'IA. Sur cette page, Geoffrey a choisi (2026-12-04) de l'intégrer au chapitre 7 « Cap sur l'IA », avec ses projets IA (n8n, agents, Claude, Mistral) et ses certifications de l'époque.

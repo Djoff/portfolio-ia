@@ -439,19 +439,11 @@ main,
 .illustration .accent-trait { stroke: var(--accent); fill: none; }
 
 .aujourdhui {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem 2rem;
-  align-items: center;
   margin-bottom: 3rem;
   padding: 1.5rem;
   background: var(--encadre);
   border: 1px solid var(--bordure);
   border-radius: 12px;
-}
-
-.aujourdhui__image {
-  width: 7rem;
 }
 
 .aujourdhui h2,
@@ -588,14 +580,6 @@ main,
 
 /* Grand écran : le dessin reste visible pendant qu'on lit son époque. */
 @media (min-width: 48rem) {
-  .aujourdhui {
-    grid-template-columns: 9rem 1fr;
-  }
-
-  .aujourdhui__image {
-    width: auto;
-  }
-
   .chapitre {
     grid-template-columns: 11rem 1fr;
     gap: 2.5rem;

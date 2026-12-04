@@ -347,14 +347,15 @@ test_parcours() {
   assert_contains "$fr" 'href="https://www.linkedin.com/in/geoffrey-etwein/"'
   assert_not_contains "$fr" '<script'
   assert_not_contains "$fr" 'style='
-  # Ordre chronologique : 1998 avant le chapitre IA.
-  local l1998 lia
-  l1998="$( (grep -n '1998' "$fr" 2>/dev/null || true) | head -1 | cut -d: -f1)"
-  lia="$( (grep -n 'id="ia"' "$fr" 2>/dev/null || true) | head -1 | cut -d: -f1)"
-  { [ -n "$l1998" ] && [ -n "$lia" ] && [ "$l1998" -lt "$lia" ]; } || fail "parcours : ordre chronologique"
-  # Illustrations : le robot de l'en-tête, un pictogramme unique à côté de la frise (7 dessins
-  # superposés, un seul visible selon l'époque à l'écran), et un dessin par chapitre en repli.
-  assert_count "$fr" 'class="illustration"' 15
+  # Ordre : du plus récent au plus ancien, soit l'inverse de data/parcours.yaml (écrit dans l'ordre chronologique).
+  local ordre_page ordre_attendu
+  ordre_page="$( (grep -o '<section class="chapitre" id="[^"]*"' "$fr" 2>/dev/null || true) | sed 's/.*id="//; s/"//' | tr '\n' ' ')"
+  ordre_attendu="$(sed -n 's/^  - id: *//p' "$ROOT/data/parcours.yaml" | tr -d '\r' | tac | tr '\n' ' ')"
+  [ "$ordre_page" = "$ordre_attendu" ] || fail "parcours : ordre « $ordre_page », attendu « $ordre_attendu »"
+  # Illustrations : un pictogramme unique à côté de la frise (7 dessins superposés, un seul
+  # visible selon l'époque à l'écran) et un dessin par chapitre en repli ; plus de robot dans l'en-tête.
+  assert_count "$fr" 'class="illustration"' 14
+  assert_not_contains "$fr" 'aujourdhui__image'
   assert_count "$fr" 'class="picto picto--' 7
   assert_count "$fr" 'class="frise__picto" aria-hidden="true"' 1
   assert_not_contains "$fr" '<style'
