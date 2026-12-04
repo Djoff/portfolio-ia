@@ -1,0 +1,6 @@
+{{- /* Une certification : .c = {nom, organisme, annee}, .classe = classe de la ligne. nom et annee : texte ou {fr, en}. */ -}}
+{{- $l := site.Language.Lang -}}
+{{- $nom := .c.nom -}}{{- if reflect.IsMap $nom }}{{ $nom = index $nom $l }}{{ end -}}
+{{- $annee := .c.annee -}}{{- if reflect.IsMap $annee }}{{ $annee = index $annee $l }}{{ end -}}
+{{- if not $nom }}{{ errorf "parcours : traduction manquante (certification, %s)" $l }}{{ end -}}
+<li class="{{ .classe }}"><span class="certif__nom">{{ $nom }}</span> <span class="certif__org">{{ .c.organisme }} · {{ $annee }}</span></li>

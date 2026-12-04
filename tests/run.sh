@@ -333,7 +333,6 @@ test_parcours() {
   assert_contains "$en" '<html lang="en"'
   assert_count "$fr" 'class="chapitre"' 7
   assert_count "$en" 'class="chapitre"' 7
-  assert_count "$fr" '<details' 7
   assert_contains "$fr" 'href="/en/journey/"'
   assert_contains "$en" 'href="/fr/parcours/"'
   assert_contains "$fr" 'Cap sur l&#39;IA'
@@ -355,6 +354,16 @@ test_parcours() {
   local hex
   hex="$(grep -l '#[0-9a-fA-F]\{3,6\}' "$ROOT"/assets/parcours/*.svg 2>/dev/null || true)"
   [ -z "$hex" ] || fail "parcours : couleur en dur dans $hex"
+  # Certifications : 7 en vue, les autres dans un bloc à déplier.
+  assert_count "$fr" 'class="certif"' 7
+  assert_count "$en" 'class="certif"' 7
+  assert_count "$fr" '<details' 8
+  assert_contains "$fr" 'ISO 42001'
+  assert_not_contains "$fr" 'ITIL v3'
+  assert_count "$fr" 'ICAgile' 1
+  # L'accueil mène au parcours dans la bonne langue.
+  assert_contains "$OUT/fr/index.html" 'href="/fr/parcours/"'
+  assert_contains "$OUT/en/index.html" 'href="/en/journey/"'
 }
 
 # Une illustration manquante bloque la construction.

@@ -535,6 +535,57 @@ main,
   font-weight: 600;
 }
 
+.entete__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+.certifications {
+  padding-top: 1rem;
+  border-top: 1px solid var(--bordure);
+}
+
+.certifications h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.certifications h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.certifs {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.certif {
+  padding: 0.35rem 0;
+  border-bottom: 1px dotted var(--pointilles);
+}
+
+.certif__nom {
+  font-weight: 600;
+}
+
+.certif--autre .certif__nom {
+  font-weight: 400;
+}
+
+.certif__org {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
 /* Grand écran : le dessin reste visible pendant qu'on lit son époque. */
 @media (min-width: 48rem) {
   .aujourdhui {

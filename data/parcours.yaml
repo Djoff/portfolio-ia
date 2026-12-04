@@ -180,3 +180,75 @@ chapitres:
         - "Ongoing training: AI governance ISO 42001 (BSI) and Executive Certificate in AI and Digital Business Excellence (IMD)."
         - "2025 certifications: TOGAF 10, ITIL v4, SAP Professional Fundamentals, Corporate Digital Responsibility."
         - "Taleo-consulting (since August 2025): IT PMO for the Compliance department, coordination of a cryptocurrency project and replacement of a BPM solution (Appway with Kogito), for a Geneva private bank."
+
+# Certifications : les 7 utiles pour l'IA et la gouvernance en vue, les autres par thème dans un bloc à déplier.
+# nom et annee : texte simple, ou {fr, en} quand ils changent avec la langue.
+certifications:
+  visibles:
+    - nom: "AI Governance ISO 42001 (GRC, Audit & Legal)"
+      organisme: "BSI"
+      annee: { fr: "en cours", en: "in progress" }
+    - nom: "Executive Certificate in AI and Digital Business Excellence"
+      organisme: "IMD"
+      annee: { fr: "en cours", en: "in progress" }
+    - nom: "Google AI Essentials"
+      organisme: "Google"
+      annee: "2026"
+    - nom: "AI For Everyone"
+      organisme: "DeepLearning.AI"
+      annee: "2025"
+    - nom: "TOGAF 10 Certified"
+      organisme: "ITTA"
+      annee: "2025"
+    - nom: "ITIL v4 Foundation"
+      organisme: "PeopleCert"
+      annee: "2025"
+    - nom: "PRINCE2 Practitioner"
+      organisme: "Axelos"
+      annee: "2011"
+  themes:
+    - titre: { fr: "Agile et coaching", en: "Agile and coaching" }
+      liste:
+        - nom: "Certified Scrum Professional – ScrumMaster"
+          organisme: "Scrum Alliance"
+          annee: "2013"
+        - nom: "Certified Scrum Professional – Product Owner"
+          organisme: "Scrum Alliance"
+          annee: "2013"
+        - nom: { fr: "3 certifications en coaching agile (systèmes, entreprise, transitions)", en: "3 Agile coaching certifications (systems, enterprise, transitions)" }
+          organisme: "ICAgile"
+          annee: "2021 – 2022"
+        - nom: "Organization and Relationship Systems Coaching"
+          organisme: "Birds Conseil"
+          annee: "2020"
+        - nom: "LEGO® Serious Play® Facilitator"
+          organisme: "Association of Master Trainers"
+          annee: "2019"
+        - nom: "Management 3.0 Facilitator"
+          organisme: "Altran"
+          annee: "2019"
+        - nom: "Leading SAFe 4.0"
+          organisme: "Scaled Agile"
+          annee: "2016"
+        - nom: "Supportive Leadership"
+          organisme: "Career Advisors"
+          annee: "2024"
+    - titre: { fr: "Banque, entreprise et numérique", en: "Banking, business and digital" }
+      liste:
+        - nom: "Certificate in Private Banking"
+          organisme: "ISFB"
+          annee: "2015"
+        - nom: "SAP Professional Fundamentals"
+          organisme: "SAP"
+          annee: "2025"
+        - nom: { fr: "Responsabilité numérique des entreprises", en: "Corporate Digital Responsibility" }
+          organisme: "HES-SO Genève"
+          annee: "2025"
+        - nom: "Digital Transformation in Practice"
+          organisme: "IMD"
+          annee: "2023"
+    - titre: { fr: "Divers", en: "Other" }
+      liste:
+        - nom: { fr: "UX-PM niveau 1", en: "UX-PM level 1" }
+          organisme: "Telono"
+          annee: "2018"

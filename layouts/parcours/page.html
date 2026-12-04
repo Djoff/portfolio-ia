@@ -47,6 +47,27 @@
     </section>
     {{- end }}
   </div>
+  {{- with hugo.Data.parcours.certifications }}
+  <section class="certifications" aria-labelledby="certifs">
+    <h2 id="certifs">{{ T "certifs_titre" }}</h2>
+    <ul class="certifs">
+      {{- range .visibles }}
+      {{ partial "parcours/certif.html" (dict "c" . "classe" "certif") }}
+      {{- end }}
+    </ul>
+    <details>
+      <summary>{{ T "certifs_autres" }}</summary>
+      {{- range .themes }}
+      <h3>{{ index .titre $l }}</h3>
+      <ul class="certifs">
+        {{- range .liste }}
+        {{ partial "parcours/certif.html" (dict "c" . "classe" "certif certif--autre") }}
+        {{- end }}
+      </ul>
+      {{- end }}
+    </details>
+  </section>
+  {{- end }}
 </main>
 <footer class="pied">
   <p>{{ T "pied_hebergement" }} · <a href="{{ site.Params.github }}" rel="noopener noreferrer">{{ T "voir_code" }}</a></p>
