@@ -347,6 +347,27 @@ test_parcours() {
   l1998="$( (grep -n '1998' "$fr" 2>/dev/null || true) | head -1 | cut -d: -f1)"
   lia="$( (grep -n 'id="ia"' "$fr" 2>/dev/null || true) | head -1 | cut -d: -f1)"
   { [ -n "$l1998" ] && [ -n "$lia" ] && [ "$l1998" -lt "$lia" ]; } || fail "parcours : ordre chronologique"
+  # Illustrations : 7 chapitres + le robot de l'en-tête, couleurs par CSS uniquement.
+  assert_count "$fr" 'class="illustration"' 8
+  assert_count "$fr" 'aria-hidden="true"' 8
+  assert_not_contains "$fr" '<style'
+  assert_contains "$OUT/css/site.css" 'position: sticky'
+  local hex
+  hex="$(grep -l '#[0-9a-fA-F]\{3,6\}' "$ROOT"/assets/parcours/*.svg 2>/dev/null || true)"
+  [ -z "$hex" ] || fail "parcours : couleur en dur dans $hex"
+}
+
+# Une illustration manquante bloque la construction.
+test_parcours_illustration_manquante() {
+  local dir log
+  dir="$(prepare parcours-illu -)"
+  log="$dir/build.log"
+  rm -f "$dir/assets/parcours/ia.svg"
+  if (cd "$dir" && "$HUGO" --panicOnWarning --destination "$dir/public") >"$log" 2>&1; then
+    fail "parcours : une illustration manquante aurait dû bloquer la construction"
+  elif ! grep -qF 'parcours : illustration manquante' "$log"; then
+    fail "parcours : message attendu absent"
+  fi
 }
 
 # Une traduction manquante dans data/parcours.yaml bloque la construction.

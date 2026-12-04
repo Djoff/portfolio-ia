@@ -418,6 +418,147 @@ main,
   border-radius: 0 6px 6px 0;
 }
 
+/* ---------- Parcours (frise chronologique) ---------- */
+
+.retour {
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+/* Illustrations SVG insérées dans la page : couleurs du thème, clair ou sombre. */
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--texte);
+}
+
+.illustration .papier { fill: var(--fond); }
+.illustration .papier-trait { stroke: var(--fond); }
+.illustration .accent { fill: var(--accent); }
+.illustration .accent-trait { stroke: var(--accent); fill: none; }
+
+.aujourdhui {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 2rem;
+  align-items: center;
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  background: var(--encadre);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.aujourdhui__image {
+  width: 7rem;
+}
+
+.aujourdhui h2,
+.chapitre h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.aujourdhui h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.aujourdhui p {
+  max-width: 44rem;
+  margin: 0 0 0.75rem;
+}
+
+.chapitre {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+
+.chapitre__image {
+  width: 8rem;
+}
+
+/* La ligne de la frise court le long des textes, une pastille par époque. */
+.chapitre__texte {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px dashed var(--pointilles);
+}
+
+.chapitre__texte::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: -0.45rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.chapitre__periode {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.chapitre h2 {
+  margin: 0.1rem 0;
+  font-size: 1.5rem;
+}
+
+.chapitre__lieu {
+  margin: 0 0 0.5rem;
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+.chapitre__resume {
+  max-width: 40rem;
+  margin: 0 0 0.75rem;
+}
+
+.parcours details ul {
+  max-width: 40rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.parcours summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Grand écran : le dessin reste visible pendant qu'on lit son époque. */
+@media (min-width: 48rem) {
+  .aujourdhui {
+    grid-template-columns: 9rem 1fr;
+  }
+
+  .aujourdhui__image {
+    width: auto;
+  }
+
+  .chapitre {
+    grid-template-columns: 11rem 1fr;
+    gap: 2.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .chapitre__image {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    width: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

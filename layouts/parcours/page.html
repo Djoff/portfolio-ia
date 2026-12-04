@@ -19,6 +19,7 @@
 </header>
 <main class="parcours">
   <section class="aujourdhui" aria-labelledby="aujourdhui">
+    <div class="aujourdhui__image">{{ partial "parcours/illustration.html" "ia" }}</div>
     <div class="aujourdhui__texte">
       <h2 id="aujourdhui">{{ T "parcours_aujourdhui" }}</h2>
       {{ .Content }}
@@ -28,7 +29,7 @@
   <div class="frise">
     {{- range $chapitres }}
     <section class="chapitre" id="{{ .id }}" aria-labelledby="titre-{{ .id }}">
-      <div class="chapitre__image"></div>
+      <div class="chapitre__image">{{ partial "parcours/illustration.html" .id }}</div>
       <div class="chapitre__texte">
         <p class="chapitre__periode">{{ index .periode $l }}</p>
         <h2 id="titre-{{ .id }}">{{ index .titre $l }}</h2>

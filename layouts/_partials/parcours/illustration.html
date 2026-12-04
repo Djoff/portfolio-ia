@@ -1,0 +1,6 @@
+{{- /* Insère assets/parcours/<id>.svg dans la page : couleurs par CSS (classes papier, accent), décoratif pour les lecteurs d'écran. */ -}}
+{{- with resources.Get (printf "parcours/%s.svg" .) -}}
+{{- replace .Content "<svg " "<svg class=\"illustration\" aria-hidden=\"true\" focusable=\"false\" " 1 | safeHTML -}}
+{{- else -}}
+{{- errorf "parcours : illustration manquante (%s)" . -}}
+{{- end -}}
