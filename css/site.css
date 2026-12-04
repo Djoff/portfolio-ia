@@ -418,6 +418,286 @@ main,
   border-radius: 0 6px 6px 0;
 }
 
+/* ---------- Parcours (frise chronologique) ---------- */
+
+.retour {
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+/* Illustrations SVG insérées dans la page : couleurs du thème, clair ou sombre. */
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--texte);
+}
+
+.illustration .papier { fill: var(--fond); }
+.illustration .papier-trait { stroke: var(--fond); }
+.illustration .accent { fill: var(--accent); }
+.illustration .accent-trait { stroke: var(--accent); fill: none; }
+
+.aujourdhui {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 2rem;
+  align-items: center;
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  background: var(--encadre);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.aujourdhui__image {
+  width: 7rem;
+}
+
+.aujourdhui h2,
+.chapitre h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.aujourdhui h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.aujourdhui p {
+  max-width: 44rem;
+  margin: 0 0 0.75rem;
+}
+
+.chapitre {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+
+.chapitre__image {
+  width: 8rem;
+}
+
+/* La ligne de la frise court le long des textes, une pastille par époque. */
+.chapitre__texte {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px dashed var(--pointilles);
+}
+
+.chapitre__texte::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: -0.45rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.chapitre__periode {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.chapitre h2 {
+  margin: 0.1rem 0;
+  font-size: 1.5rem;
+}
+
+.chapitre__lieu {
+  margin: 0 0 0.5rem;
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+.chapitre__resume {
+  max-width: 40rem;
+  margin: 0 0 0.75rem;
+}
+
+.parcours details ul {
+  max-width: 40rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.parcours summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.entete__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+.certifications {
+  padding-top: 1rem;
+  border-top: 1px solid var(--bordure);
+}
+
+.certifications h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.certifications h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.certifs {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.certif {
+  padding: 0.35rem 0;
+  border-bottom: 1px dotted var(--pointilles);
+}
+
+.certif__nom {
+  font-weight: 600;
+}
+
+.certif--autre .certif__nom {
+  font-weight: 400;
+}
+
+.certif__org {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* Grand écran : le dessin reste visible pendant qu'on lit son époque. */
+@media (min-width: 48rem) {
+  .aujourdhui {
+    grid-template-columns: 9rem 1fr;
+  }
+
+  .aujourdhui__image {
+    width: auto;
+  }
+
+  .chapitre {
+    grid-template-columns: 11rem 1fr;
+    gap: 2.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .chapitre__image {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    width: auto;
+  }
+}
+
+/* Pictogramme unique de la frise : caché par défaut (repli : un dessin par chapitre). */
+.frise__picto {
+  display: none;
+}
+
+/* Navigateurs qui savent lier une animation au défilement (CSS seul, sans JavaScript) :
+   un seul pictogramme collé à côté de la frise, qui montre le dessin de l'époque à l'écran.
+   Chaque chapitre déclare sa ligne de temps ; elle est « active » quand le chapitre passe
+   dans une bande fine à 40 % de la hauteur de l'écran. */
+@supports (animation-timeline: --x) and (timeline-scope: --x) {
+  @media (prefers-reduced-motion: no-preference) {
+    .frise {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 0 1.25rem;
+      timeline-scope: --t-developpeur, --t-theatre-restaurant, --t-chef-de-projet,
+        --t-program-manager, --t-coach-agile, --t-gouvernance-it, --t-ia;
+    }
+
+    .frise__picto {
+      display: block;
+      position: sticky;
+      top: 1rem;
+      align-self: start;
+      aspect-ratio: 140 / 120;
+    }
+
+    .picto {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      animation: picto-visible linear none;
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Avant la frise, le premier dessin est déjà là ; après, le dernier reste. */
+    .picto:first-child { animation-fill-mode: backwards; }
+    .picto:last-child { animation-fill-mode: forwards; }
+
+    .chapitre {
+      view-timeline-axis: block;
+      view-timeline-inset: 40% 59%;
+    }
+
+    .chapitre__image {
+      display: none;
+    }
+
+    #developpeur { view-timeline-name: --t-developpeur; }
+    #theatre-restaurant { view-timeline-name: --t-theatre-restaurant; }
+    #chef-de-projet { view-timeline-name: --t-chef-de-projet; }
+    #program-manager { view-timeline-name: --t-program-manager; }
+    #coach-agile { view-timeline-name: --t-coach-agile; }
+    #gouvernance-it { view-timeline-name: --t-gouvernance-it; }
+    #ia { view-timeline-name: --t-ia; }
+
+    .picto--developpeur { animation-timeline: --t-developpeur; }
+    .picto--theatre-restaurant { animation-timeline: --t-theatre-restaurant; }
+    .picto--chef-de-projet { animation-timeline: --t-chef-de-projet; }
+    .picto--program-manager { animation-timeline: --t-program-manager; }
+    .picto--coach-agile { animation-timeline: --t-coach-agile; }
+    .picto--gouvernance-it { animation-timeline: --t-gouvernance-it; }
+    .picto--ia { animation-timeline: --t-ia; }
+
+    @media (min-width: 48rem) {
+      .frise {
+        grid-template-columns: 11rem 1fr;
+        gap: 0 2.5rem;
+      }
+
+      .frise__picto {
+        top: 30vh;
+      }
+
+      .chapitre {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+
+@keyframes picto-visible {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
