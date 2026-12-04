@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $l := site.Language.Lang -}}
+{{- $chapitres := hugo.Data.parcours.chapitres -}}
+{{- range $c := $chapitres }}
+  {{- range $champ := slice "periode" "titre" "lieu" "resume" "details" }}
+    {{- if not (index $c $champ $l) }}{{ errorf "parcours : traduction manquante (%s, %s, %s)" $c.id $champ $l }}{{ end }}
+  {{- end }}
+{{- end }}
+<header class="entete">
+  <div class="entete__haut">
+    <a class="retour" href="{{ site.Home.RelPermalink }}">← {{ site.Params.nom }}</a>
+    <nav class="langue">
+      {{- range .Translations }}
+      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ T "autre_langue" }}</a>
+      {{- end }}
+    </nav>
+  </div>
+  <h1>{{ .Title }}</h1>
+</header>
+<main class="parcours">
+  <section class="aujourdhui" aria-labelledby="aujourdhui">
+    <div class="aujourdhui__texte">
+      <h2 id="aujourdhui">{{ T "parcours_aujourdhui" }}</h2>
+      {{ .Content }}
+      <a class="entete__lien" href="{{ site.Params.linkedin }}" rel="noopener noreferrer me">{{ T "linkedin" }}</a>
+    </div>
+  </section>
+  <div class="frise">
+    {{- range $chapitres }}
+    <section class="chapitre" id="{{ .id }}" aria-labelledby="titre-{{ .id }}">
+      <div class="chapitre__image"></div>
+      <div class="chapitre__texte">
+        <p class="chapitre__periode">{{ index .periode $l }}</p>
+        <h2 id="titre-{{ .id }}">{{ index .titre $l }}</h2>
+        <p class="chapitre__lieu">{{ index .lieu $l }}</p>
+        <p class="chapitre__resume">{{ index .resume $l }}</p>
+        <details>
+          <summary>{{ T "parcours_details" }}</summary>
+          <ul>
+            {{- range index .details $l }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+        </details>
+      </div>
+    </section>
+    {{- end }}
+  </div>
+</main>
+<footer class="pied">
+  <p>{{ T "pied_hebergement" }} · <a href="{{ site.Params.github }}" rel="noopener noreferrer">{{ T "voir_code" }}</a></p>
+</footer>
+{{ end }}

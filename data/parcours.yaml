@@ -1,0 +1,182 @@
+# Page Parcours : un chapitre par époque, du plus ancien au plus récent (ordre d'affichage).
+# id = nom de l'illustration (assets/parcours/<id>.svg). Chaque texte existe en fr et en en.
+# Jamais de nom de client, d'adresse, de téléphone, d'e-mail ni de référence (dépôt public).
+chapitres:
+  - id: developpeur
+    periode:
+      fr: "1998 – 2001"
+      en: "1998 – 2001"
+    titre:
+      fr: "Développeur"
+      en: "Developer"
+    lieu:
+      fr: "Hardis, Grenoble"
+      en: "Hardis, Grenoble"
+    resume:
+      fr: "Premiers pas en informatique de gestion : des applications pour la logistique et l'entreposage."
+      en: "First steps in business IT: building applications for supply chain and warehouse management."
+    details:
+      fr:
+        - "Développement sur Adelia, Visual Adelia, SQL, DB2 et iSeries."
+        - "Domaines : supply chain et gestion d'entrepôt."
+      en:
+        - "Development with Adelia, Visual Adelia, SQL, DB2 and iSeries."
+        - "Areas: supply chain and warehouse management."
+
+  - id: theatre-restaurant
+    periode:
+      fr: "2001 – 2006"
+      en: "2001 – 2006"
+    titre:
+      fr: "Théâtre et restaurant"
+      en: "Theatre and restaurant"
+    lieu:
+      fr: "Paris"
+      en: "Paris"
+    resume:
+      fr: "Une parenthèse créative et entrepreneuriale : écrire, jouer, produire, puis ouvrir et gérer un restaurant."
+      en: "A creative and entrepreneurial chapter: writing, acting and producing, then opening and running a restaurant."
+    details:
+      fr:
+        - "Auteur et comédien : écriture, interprétation et production de pièces et d'événements culturels (Festival d'Avignon, FIEALD)."
+        - "Président de l'association culturelle L'Art Seine (50 membres)."
+        - "Propriétaire du restaurant Pakito (2004 – 2006) : recherche du local, suivi des travaux, équipe saisonnière de 11 personnes, ventes et administration."
+      en:
+        - "Writer and actor: wrote, performed and produced plays and cultural events (Avignon Festival, FIEALD)."
+        - "President of the cultural association L'Art Seine (50 members)."
+        - "Owner of the Pakito restaurant (2004 – 2006): found the premises, oversaw the works, managed a seasonal team of 11, sales and administration."
+
+  - id: chef-de-projet
+    periode:
+      fr: "2006 – 2012"
+      en: "2006 – 2012"
+    titre:
+      fr: "Chef de projet"
+      en: "Project manager"
+    lieu:
+      fr: "Hardis, Paris · blue infinity, Genève"
+      en: "Hardis, Paris · blue infinity, Geneva"
+    resume:
+      fr: "Pilotage de projets, d'abord au forfait puis en Agile, avec des équipes jusqu'à 15 personnes."
+      en: "Leading projects, first fixed-price, then Agile, with teams of up to 15 people."
+    details:
+      fr:
+        - "Hardis (2006 – 2010) : projets au forfait en cycle en V, analyses fonctionnelles et techniques ; supply chain et gestion de production."
+        - "blue infinity (2010 – 2012) : projets Agile comme Product Owner ou Scrum Master, équipe de 10 développeurs."
+        - "Interlocuteur du top management, avant-vente et cadrage des besoins ; horlogerie de luxe et banque privée."
+      en:
+        - "Hardis (2006 – 2010): fixed-price waterfall projects, functional and technical analysis; supply chain and production management."
+        - "blue infinity (2010 – 2012): Agile projects as Product Owner or Scrum Master, team of 10 developers."
+        - "Main contact for top management, pre-sales and requirements scoping; luxury watchmaking and private banking."
+
+  - id: program-manager
+    periode:
+      fr: "2012 – 2019"
+      en: "2012 – 2019"
+    titre:
+      fr: "Program manager"
+      en: "Program manager"
+    lieu:
+      fr: "EFG Bank, Genève"
+      en: "EFG Bank, Geneva"
+    resume:
+      fr: "Pilotage du programme de transformation digitale eBanking d'une banque privée."
+      en: "Leading the eBanking digital transformation programme of a private bank."
+    details:
+      fr:
+        - "Product management du département Digital ; portefeuille de projets eBanking de 4 millions CHF par an."
+        - "Organisation produit Agile : de deux livraisons par an à deux par mois."
+        - "Équipes de 50 personnes entre la Suisse et l'Ukraine (développeurs, UX, PO, BA, infrastructure)."
+        - "Évolution et déploiement des 47 applications de la plateforme eBanking."
+        - "Migration fonctionnelle de l'eBanking après le rachat de la banque BSI."
+        - "Membre du comité stratégique du département Digital Solutions."
+      en:
+        - "Product management for the Digital department; eBanking project portfolio of CHF 4 million a year."
+        - "Agile product organisation: from two releases a year to two a month."
+        - "Teams of 50 people across Switzerland and Ukraine (developers, UX, POs, BAs, infrastructure)."
+        - "Evolution and roll-out of the 47 applications of the eBanking platform."
+        - "Functional migration of the eBanking system after the acquisition of BSI Bank."
+        - "Member of the Digital Solutions department's strategy committee."
+
+  - id: coach-agile
+    periode:
+      fr: "2019 – 2023"
+      en: "2019 – 2023"
+    titre:
+      fr: "Coach et leader Agile"
+      en: "Agile coach and leader"
+    lieu:
+      fr: "TechFirm IS · Merkle DACH, Genève"
+      en: "TechFirm IS · Merkle DACH, Geneva"
+    resume:
+      fr: "Création puis direction d'unités de conseil Agile : stratégie, coaching des dirigeants, formation à grande échelle."
+      en: "Building and leading Agile consulting units: strategy, executive coaching, training at scale."
+    details:
+      fr:
+        - "TechFirm IS (2019 – 2020) : création du département conseil en organisation et coaching Agile ; coaching des équipes dirigeantes."
+        - "Méthodes : Solution Focus, LEGO® Serious Play®, Liberating Structures."
+        - "Merkle DACH (2020 – 2023) : direction de l'unité Agile & Innovation pour la Suisse ; stratégie Agile à l'échelle de l'organisation."
+        - "Coaching de 15 experts Agile ; formation de plus de 150 collaborateurs."
+        - "Appels d'offres et implémentations MS Dynamics pour des ONG et des distributeurs d'énergie."
+      en:
+        - "TechFirm IS (2019 – 2020): created the organisational consulting and Agile coaching department; coached executive teams."
+        - "Methods: Solution Focus, LEGO® Serious Play®, Liberating Structures."
+        - "Merkle DACH (2020 – 2023): led the Agile & Innovation unit for Switzerland; Agile strategy across the organisation."
+        - "Coached 15 Agile experts; trained more than 150 employees."
+        - "Tender responses and MS Dynamics implementations for NGOs and energy distributors."
+
+  - id: gouvernance-it
+    periode:
+      fr: "2023 – 2024"
+      en: "2023 – 2024"
+    titre:
+      fr: "Gouvernance IT"
+      en: "IT governance"
+    lieu:
+      fr: "Flowbank, Genève"
+      en: "Flowbank, Geneva"
+    resume:
+      fr: "Responsable de la transformation et de la gouvernance IT d'une banque de trading en ligne."
+      en: "In charge of IT transformation and governance at an online trading bank."
+    details:
+      fr:
+        - "Pilotage du budget IT annuel de 15 millions CHF et suivi financier."
+        - "Gouvernance IT : comités d'architecture et de management, processus de demandes entre départements."
+        - "Création d'un PMO pour la planification, le suivi et la priorisation des projets."
+        - "Cartographie des processus clés du système d'information et de leurs dépendances."
+        - "Mise en place d'une équipe technique nearshore au Portugal ; gestion des fournisseurs."
+        - "Coaching des managers et des chefs de projet."
+      en:
+        - "Managed the annual IT budget of CHF 15 million and its financial follow-up."
+        - "IT governance: architecture and management committees, cross-department request process."
+        - "Set up a PMO for project planning, tracking and prioritisation."
+        - "Mapped the key processes of the information system and their dependencies."
+        - "Built a nearshore technical team in Portugal; managed suppliers."
+        - "Coached managers and project leads."
+
+  - id: ia
+    periode:
+      fr: "2024 – aujourd'hui"
+      en: "2024 – today"
+    titre:
+      fr: "Cap sur l'IA"
+      en: "Moving into AI"
+    lieu:
+      fr: "Projets personnels · Taleo-consulting, Genève"
+      en: "Personal projects · Taleo-consulting, Geneva"
+    resume:
+      fr: "Je me forme et je pratique l'IA, en parallèle d'une mission de PMO et de gestion de projets pour une banque privée genevoise."
+      en: "I am training in and practising AI, alongside a PMO and project management assignment for a Geneva private bank."
+    details:
+      fr:
+        - "Prototypes d'automatisation avec n8n, intégration d'API et agents IA."
+        - "Pratique quotidienne de l'IA (Claude, Claude Code, Mistral) ; projets présentés sur ce site."
+        - "Formations en cours : gouvernance de l'IA ISO 42001 (BSI) et Executive Certificate in AI and Digital Business Excellence (IMD)."
+        - "Certifications 2025 : TOGAF 10, ITIL v4, SAP Professional Fundamentals, Responsabilité numérique des entreprises."
+        - "Taleo-consulting (depuis août 2025) : PMO IT du département Compliance, coordination d'un projet cryptomonnaies et remplacement d'une solution BPM (Appway par Kogito), pour une banque privée genevoise."
+      en:
+        - "Automation prototypes with n8n, API integration and AI agents."
+        - "Daily hands-on AI practice (Claude, Claude Code, Mistral); projects shown on this site."
+        - "Ongoing training: AI governance ISO 42001 (BSI) and Executive Certificate in AI and Digital Business Excellence (IMD)."
+        - "2025 certifications: TOGAF 10, ITIL v4, SAP Professional Fundamentals, Corporate Digital Responsibility."
+        - "Taleo-consulting (since August 2025): IT PMO for the Compliance department, coordination of a cryptocurrency project and replacement of a BPM solution (Appway with Kogito), for a Geneva private bank."
