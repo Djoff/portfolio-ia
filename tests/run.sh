@@ -325,6 +325,89 @@ test_fuites() {
   done < <(liste_privee)
   [ "$n" -gt 0 ] || echo "    (liste privée absente : définir DENYLIST ou tests/.liste-privee)" >&2
 }
+
+test_parcours() {
+  build_ok parcours - OUT
+  local fr="$OUT/fr/parcours/index.html" en="$OUT/en/journey/index.html"
+  assert_contains "$fr" '<html lang="fr"'
+  assert_contains "$en" '<html lang="en"'
+  assert_count "$fr" 'class="chapitre"' 7
+  assert_count "$en" 'class="chapitre"' 7
+  assert_contains "$fr" 'href="/en/journey/"'
+  assert_contains "$en" 'href="/fr/parcours/"'
+  # Titre d'onglet et description propres à la page (aperçus de liens, favoris).
+  assert_contains "$fr" '<title>Parcours · Geoffrey Etwein</title>'
+  assert_contains "$en" '<title>Journey · Geoffrey Etwein</title>'
+  assert_not_contains "$fr" 'terrain d'
+  assert_contains "$OUT/fr/index.html" '<title>Geoffrey Etwein · AI Product'
+  assert_contains "$fr" 'Cap sur l’IA'
+  assert_contains "$en" 'Agile &amp; Innovation'
+  assert_contains "$en" 'Moving into AI'
+  assert_not_contains "$en" 'Développeur'
+  assert_contains "$fr" 'href="https://www.linkedin.com/in/geoffrey-etwein/"'
+  assert_not_contains "$fr" '<script'
+  assert_not_contains "$fr" 'style='
+  # Ordre chronologique : 1998 avant le chapitre IA.
+  local l1998 lia
+  l1998="$( (grep -n '1998' "$fr" 2>/dev/null || true) | head -1 | cut -d: -f1)"
+  lia="$( (grep -n 'id="ia"' "$fr" 2>/dev/null || true) | head -1 | cut -d: -f1)"
+  { [ -n "$l1998" ] && [ -n "$lia" ] && [ "$l1998" -lt "$lia" ]; } || fail "parcours : ordre chronologique"
+  # Illustrations : le robot de l'en-tête, un pictogramme unique à côté de la frise (7 dessins
+  # superposés, un seul visible selon l'époque à l'écran), et un dessin par chapitre en repli.
+  assert_count "$fr" 'class="illustration"' 15
+  assert_count "$fr" 'class="picto picto--' 7
+  assert_count "$fr" 'class="frise__picto" aria-hidden="true"' 1
+  assert_not_contains "$fr" '<style'
+  local css="$OUT/css/site.css" id
+  assert_contains "$css" 'position: sticky'
+  assert_contains "$css" '@supports (animation-timeline: --x) and (timeline-scope: --x)'
+  # Chaque chapitre a sa ligne de temps de défilement et le pictogramme qui la suit.
+  for id in $(sed -n 's/^  - id: *//p' "$ROOT/data/parcours.yaml"); do
+    assert_contains "$css" "#$id { view-timeline-name: --t-$id; }"
+    assert_contains "$css" ".picto--$id { animation-timeline: --t-$id; }"
+    assert_contains "$css" "--t-$id"
+  done
+  local hex
+  hex="$(grep -l '#[0-9a-fA-F]\{3,6\}' "$ROOT"/assets/parcours/*.svg 2>/dev/null || true)"
+  [ -z "$hex" ] || fail "parcours : couleur en dur dans $hex"
+  # Certifications : 7 en vue, les autres dans un bloc à déplier.
+  assert_count "$fr" 'class="certif"' 7
+  assert_count "$en" 'class="certif"' 7
+  assert_count "$fr" '<details' 8
+  assert_contains "$fr" 'ISO 42001'
+  assert_not_contains "$fr" 'ITIL v3'
+  assert_count "$fr" 'ICAgile' 1
+  # L'accueil mène au parcours dans la bonne langue.
+  assert_contains "$OUT/fr/index.html" 'href="/fr/parcours/"'
+  assert_contains "$OUT/en/index.html" 'href="/en/journey/"'
+}
+
+# Une illustration manquante bloque la construction.
+test_parcours_illustration_manquante() {
+  local dir log
+  dir="$(prepare parcours-illu -)"
+  log="$dir/build.log"
+  rm -f "$dir/assets/parcours/ia.svg"
+  if (cd "$dir" && "$HUGO" --panicOnWarning --destination "$dir/public") >"$log" 2>&1; then
+    fail "parcours : une illustration manquante aurait dû bloquer la construction"
+  elif ! grep -qF 'parcours : illustration manquante' "$log"; then
+    fail "parcours : message attendu absent"
+  fi
+}
+
+# Une traduction manquante dans data/parcours.yaml bloque la construction.
+test_parcours_traduction_manquante() {
+  local dir log
+  dir="$(prepare parcours-trad -)"
+  log="$dir/build.log"
+  [ -f "$ROOT/data/parcours.yaml" ] || { fail "parcours : data/parcours.yaml absent"; return; }
+  awk '/^    resume:/{r=1} r && /^      en:/{r=0; next} {print}' "$ROOT/data/parcours.yaml" > "$dir/data/parcours.yaml"
+  if (cd "$dir" && "$HUGO" --panicOnWarning --destination "$dir/public") >"$log" 2>&1; then
+    fail "parcours : une traduction manquante aurait dû bloquer la construction"
+  elif ! grep -qF 'parcours : traduction manquante' "$log"; then
+    fail "parcours : message attendu absent"
+  fi
+}
 # ---------------------------------------------------------------- exécution
 
 for t in $(declare -F | awk '{print $3}' | grep '^test_'); do

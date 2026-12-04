@@ -13,7 +13,13 @@
   </div>
   <p class="entete__titre">{{ T "titre_pro" }}</p>
   <p class="entete__texte">{{ T "positionnement" }}</p>
-  <a class="entete__lien" href="{{ site.Params.linkedin }}" rel="noopener noreferrer me">{{ T "linkedin" }}</a>
+  <p class="entete__liens">
+    {{- /* La page Parcours a un chemin propre à chaque langue (/fr/parcours/, /en/journey/) : on la trouve par son type. */}}
+    {{- range first 1 (where site.RegularPages "Type" "parcours") }}
+    <a class="entete__lien" href="{{ .RelPermalink }}">{{ T "lien_parcours" }}</a>
+    {{- end }}
+    <a class="entete__lien" href="{{ site.Params.linkedin }}" rel="noopener noreferrer me">{{ T "linkedin" }}</a>
+  </p>
 </header>
 <main>
   {{- if site.Params.filtre }}

@@ -1,0 +1,84 @@
+{{ define "main" }}
+{{- $l := site.Language.Lang -}}
+{{- $chapitres := hugo.Data.parcours.chapitres -}}
+{{- range $c := $chapitres }}
+  {{- range $champ := slice "periode" "titre" "lieu" "resume" "details" }}
+    {{- if not (index $c $champ $l) }}{{ errorf "parcours : traduction manquante (%s, %s, %s)" $c.id $champ $l }}{{ end }}
+  {{- end }}
+{{- end }}
+<header class="entete">
+  <div class="entete__haut">
+    <a class="retour" href="{{ site.Home.RelPermalink }}">← {{ site.Params.nom }}</a>
+    <nav class="langue">
+      {{- range .Translations }}
+      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ T "autre_langue" }}</a>
+      {{- end }}
+    </nav>
+  </div>
+  <h1>{{ .Title }}</h1>
+</header>
+<main class="parcours">
+  <section class="aujourdhui" aria-labelledby="aujourdhui">
+    <div class="aujourdhui__image">{{ partial "parcours/illustration.html" "ia" }}</div>
+    <div class="aujourdhui__texte">
+      <h2 id="aujourdhui">{{ T "parcours_aujourdhui" }}</h2>
+      {{ .Content }}
+      <a class="entete__lien" href="{{ site.Params.linkedin }}" rel="noopener noreferrer me">{{ T "linkedin" }}</a>
+    </div>
+  </section>
+  <div class="frise">
+    {{- /* Pictogramme unique : les dessins sont superposés, le CSS n'affiche que celui de l'époque à l'écran.
+         Sans prise en charge par le navigateur, il reste caché et chaque chapitre montre son dessin. */}}
+    <div class="frise__picto" aria-hidden="true">
+      {{- range $chapitres }}
+      <div class="picto picto--{{ .id }}">{{ partial "parcours/illustration.html" .id }}</div>
+      {{- end }}
+    </div>
+    <div class="frise__chapitres">
+    {{- range $chapitres }}
+    <section class="chapitre" id="{{ .id }}" aria-labelledby="titre-{{ .id }}">
+      <div class="chapitre__image">{{ partial "parcours/illustration.html" .id }}</div>
+      <div class="chapitre__texte">
+        <p class="chapitre__periode">{{ index .periode $l }}</p>
+        <h2 id="titre-{{ .id }}">{{ index .titre $l }}</h2>
+        <p class="chapitre__lieu">{{ index .lieu $l }}</p>
+        <p class="chapitre__resume">{{ index .resume $l }}</p>
+        <details>
+          <summary>{{ T "parcours_details" }}</summary>
+          <ul>
+            {{- range index .details $l }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+        </details>
+      </div>
+    </section>
+    {{- end }}
+    </div>
+  </div>
+  {{- with hugo.Data.parcours.certifications }}
+  <section class="certifications" aria-labelledby="certifs">
+    <h2 id="certifs">{{ T "certifs_titre" }}</h2>
+    <ul class="certifs">
+      {{- range .visibles }}
+      {{ partial "parcours/certif.html" (dict "c" . "classe" "certif") }}
+      {{- end }}
+    </ul>
+    <details>
+      <summary>{{ T "certifs_autres" }}</summary>
+      {{- range .themes }}
+      <h3>{{ index .titre $l }}</h3>
+      <ul class="certifs">
+        {{- range .liste }}
+        {{ partial "parcours/certif.html" (dict "c" . "classe" "certif certif--autre") }}
+        {{- end }}
+      </ul>
+      {{- end }}
+    </details>
+  </section>
+  {{- end }}
+</main>
+<footer class="pied">
+  <p>{{ T "pied_hebergement" }} · <a href="{{ site.Params.github }}" rel="noopener noreferrer">{{ T "voir_code" }}</a></p>
+</footer>
+{{ end }}

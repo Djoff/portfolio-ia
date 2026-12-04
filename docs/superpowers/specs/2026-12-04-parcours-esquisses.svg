@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260">
+<!-- Esquisses validées le 2026-12-04 (page Parcours). Chaque objet est dessiné autour de (0,0) dans son groupe.
+     #22201c = currentColor (trait), #f7f4ee = fond (classe papier), #b23a2b = accent (classe accent). -->
+<g id="developpeur" transform="translate(70,110)">
+<g fill="#f7f4ee" stroke="#22201c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-38" y="-46" width="76" height="56" rx="4"/><path d="M0 10 L0 22 M-16 22 L16 22" fill="none"/>
+<rect x="-40" y="30" width="80" height="12" rx="2"/><path d="M-32 36 L32 36" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/>
+</g>
+<path d="M-26 -32 L0 -32 M-26 -20 L20 -20 M-26 -8 L-6 -8" stroke="#b23a2b" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="theatre-restaurant" transform="translate(160,110)">
+<g fill="#f7f4ee" stroke="#22201c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-54 10 Q-64 -10 -48 -18 Q-42 -36 -28 -26 Q-12 -36 -10 -16 Q0 -2 -14 10 Z"/><rect x="-52" y="10" width="38" height="16" rx="2"/>
+</g>
+<ellipse cx="24" cy="0" rx="24" ry="30" fill="#b23a2b"/>
+<ellipse cx="15" cy="-8" rx="5" ry="3.5" fill="#f7f4ee"/><ellipse cx="33" cy="-8" rx="5" ry="3.5" fill="#f7f4ee"/>
+<path d="M13 10 Q24 21 35 10" fill="none" stroke="#f7f4ee" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g id="chef-de-projet" transform="translate(255,110)">
+<g fill="#f7f4ee" stroke="#22201c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-30" y="-42" width="60" height="84" rx="4"/><path d="M-20 26 L20 26 M-20 34 L8 34" fill="none" stroke-width="1.5"/>
+</g>
+<rect x="-12" y="-48" width="24" height="10" rx="2" fill="#22201c"/>
+<rect x="-20" y="-24" width="22" height="7" fill="#b23a2b"/><rect x="-8" y="-10" width="24" height="7" fill="#b23a2b"/><rect x="4" y="4" width="16" height="7" fill="#b23a2b"/>
+</g>
+<g id="program-manager" transform="translate(350,118)">
+<path d="M0 -26 L0 -12 M-40 -12 L40 -12 M-40 -12 L-40 0 M0 -12 L0 0 M40 -12 L40 0" fill="none" stroke="#22201c" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="-18" y="-48" width="36" height="22" rx="3" fill="#b23a2b"/>
+<g fill="#f7f4ee" stroke="#22201c" stroke-width="2.5"><rect x="-55" y="0" width="30" height="20" rx="3"/><rect x="-15" y="0" width="30" height="20" rx="3"/><rect x="25" y="0" width="30" height="20" rx="3"/></g>
+<path d="M-40 20 L-40 30 M0 20 L0 30 M40 20 L40 30" fill="none" stroke="#22201c" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="#22201c"><circle cx="-46" cy="34" r="3"/><circle cx="-34" cy="34" r="3"/><circle cx="-6" cy="34" r="3"/><circle cx="6" cy="34" r="3"/><circle cx="34" cy="34" r="3"/><circle cx="46" cy="34" r="3"/></g>
+</g>
+<g id="coach-agile" transform="translate(450,110)">
+<g fill="#f7f4ee" stroke="#22201c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-46" y="-46" width="64" height="58" rx="2"/><path d="M-38 12 L-44 44 M10 12 L16 44" fill="none"/>
+</g>
+<rect x="-38" y="-38" width="14" height="14" fill="#b23a2b"/><rect x="-18" y="-38" width="14" height="14" fill="#b23a2b"/><rect x="-38" y="-16" width="14" height="14" fill="#b23a2b"/><rect x="-14" y="-14" width="14" height="14" fill="#b23a2b"/>
+<rect x="24" y="28" width="32" height="16" rx="1" fill="#b23a2b"/><rect x="28" y="22" width="8" height="6" fill="#b23a2b"/><rect x="44" y="22" width="8" height="6" fill="#b23a2b"/>
+</g>
+<g id="gouvernance-it" transform="translate(545,110)">
+<g fill="#f7f4ee" stroke="#22201c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-50" y="-46" width="64" height="58" rx="2"/><path d="M-42 12 L-48 44 M6 12 L12 44" fill="none"/>
+<rect x="22" y="18" width="34" height="26" rx="3"/><path d="M32 18 L32 12 L46 12 L46 18" fill="none"/><path d="M22 28 L56 28" fill="none" stroke-width="1.5"/>
+</g>
+<rect x="-42" y="-10" width="10" height="16" fill="#b23a2b"/><rect x="-27" y="-22" width="10" height="28" fill="#b23a2b"/><rect x="-12" y="-36" width="10" height="42" fill="#b23a2b"/>
+</g>
+<g id="ia" transform="translate(630,114)">
+<g fill="#f7f4ee" stroke="#22201c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 -36 L0 -46" fill="none"/><rect x="-30" y="-36" width="60" height="42" rx="10"/><path d="M-10 -6 L10 -6" fill="none"/>
+<path d="M-22 18 L-36 30 M22 18 L36 30" fill="none"/><rect x="-22" y="10" width="44" height="26" rx="4"/><path d="M-12 36 L-12 44 M12 36 L12 44" fill="none"/>
+</g>
+<circle cx="0" cy="-50" r="6" fill="#b23a2b"/><circle cx="-12" cy="-20" r="5" fill="#22201c"/><circle cx="12" cy="-20" r="5" fill="#22201c"/>
+<rect x="-7" y="17" width="14" height="10" rx="2" fill="#b23a2b"/>
+</g>
+</svg>
