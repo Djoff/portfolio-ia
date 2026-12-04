@@ -335,6 +335,11 @@ test_parcours() {
   assert_count "$en" 'class="chapitre"' 7
   assert_contains "$fr" 'href="/en/journey/"'
   assert_contains "$en" 'href="/fr/parcours/"'
+  # Titre d'onglet et description propres à la page (aperçus de liens, favoris).
+  assert_contains "$fr" '<title>Parcours · Geoffrey Etwein</title>'
+  assert_contains "$en" '<title>Journey · Geoffrey Etwein</title>'
+  assert_not_contains "$fr" 'terrain d'
+  assert_contains "$OUT/fr/index.html" '<title>Geoffrey Etwein · AI Product'
   assert_contains "$fr" 'Cap sur l’IA'
   assert_contains "$en" 'Agile &amp; Innovation'
   assert_contains "$en" 'Moving into AI'

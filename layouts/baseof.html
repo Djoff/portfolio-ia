@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.Params.nom }} · {{ T "titre_pro" }}</title>
-  <meta name="description" content="{{ T "positionnement" }}">
+  <title>{{ if .IsHome }}{{ site.Params.nom }} · {{ T "titre_pro" }}{{ else }}{{ .Title }} · {{ site.Params.nom }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ T "positionnement" }}{{ end }}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   {{- /* Empreinte du contenu dans l'adresse : chaque changement de style est vu tout de suite, malgré le cache. */}}
   <link rel="stylesheet" href="/css/site.css?v={{ substr (readFile "static/css/site.css" | md5) 0 10 }}">
