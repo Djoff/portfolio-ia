@@ -32,7 +32,7 @@
 
 ---
 
-### Tâche 0 : branche
+### Task 0: branche
 
 - [ ] Dans `D:\Users\Geoffrey\Documents\Claude Code\Dashboard projet IA` : `git switch -c feat/page-parcours` (depuis `main` à jour). Commiter la spec, les esquisses et ce plan :
 
@@ -41,7 +41,7 @@ git add docs/superpowers/specs/2026-12-04-page-parcours-design.md docs/superpowe
 git commit -m "docs: conception et plan de la page Parcours"
 ```
 
-### Tâche 1 : pages, données et frise
+### Task 1: pages, données et frise
 
 **Files :**
 - Create : `content/fr/parcours.md`, `content/en/journey.md`, `data/parcours.yaml`, `layouts/parcours/page.html`
@@ -109,7 +109,7 @@ test_parcours_traduction_manquante() {
 
 - [ ] **Étape 7 : commit** — `git add content/fr/parcours.md content/en/journey.md data/parcours.yaml layouts/parcours/page.html i18n tests/run.sh` puis `git commit -m "feat: page Parcours, frise chronologique bilingue"`.
 
-### Tâche 2 : illustrations et mise en page
+### Task 2: illustrations et mise en page
 
 **Files :**
 - Create : `assets/parcours/{developpeur,theatre-restaurant,chef-de-projet,program-manager,coach-agile,gouvernance-it,ia}.svg`
@@ -147,7 +147,7 @@ et un test `test_parcours_illustration_manquante` sur le modèle de la tâche 1 
 
 - [ ] **Étape 7 : commit** — `git commit -m "feat: illustrations SVG et défilement de la frise Parcours"`.
 
-### Tâche 3 : certifications et lien depuis l'accueil
+### Task 3: certifications et lien depuis l'accueil
 
 **Files :**
 - Modify : `data/parcours.yaml`, `layouts/parcours/page.html`, `layouts/home.html`, `i18n/fr.toml`, `i18n/en.toml`, `static/css/site.css`, `tests/run.sh`
@@ -180,7 +180,7 @@ et un test `test_parcours_illustration_manquante` sur le modèle de la tâche 1 
 
 - [ ] **Étape 5 : commit** — `git commit -m "feat: certifications et lien Parcours depuis l'accueil"`.
 
-### Tâche 4 : garde-fous et vérification
+### Task 4: garde-fous et vérification
 
 - [ ] **Étape 1 :** ajouter à `tests/.liste-privee` (non versionné) : le nom du client actuel, les deux noms de famille des références, le numéro de téléphone tel qu'écrit dans le CV, les adresses e-mail, le nom de la rue. Demander à Geoffrey d'ajouter les mêmes mots au secret GitHub `DENYLIST` (il le fait lui-même).
 - [ ] **Étape 2 :** `bash tests/run.sh` — attendu : `test_fuites` PASS sans le message « liste privée absente », tout PASS.
