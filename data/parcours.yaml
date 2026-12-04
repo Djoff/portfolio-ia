@@ -1,4 +1,4 @@
-# Page Parcours : un chapitre par époque, du plus ancien au plus récent (ordre d'affichage).
+# Page Parcours : un chapitre par époque, écrit du plus ancien au plus récent ; la page affiche le plus récent en premier.
 # id = nom de l'illustration (assets/parcours/<id>.svg). Chaque texte existe en fr et en en.
 # Jamais de nom de client, d'adresse, de téléphone, d'e-mail ni de référence (dépôt public).
 chapitres:
