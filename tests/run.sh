@@ -335,7 +335,8 @@ test_parcours() {
   assert_count "$en" 'class="chapitre"' 7
   assert_contains "$fr" 'href="/en/journey/"'
   assert_contains "$en" 'href="/fr/parcours/"'
-  assert_contains "$fr" 'Cap sur l&#39;IA'
+  assert_contains "$fr" 'Cap sur l’IA'
+  assert_contains "$en" 'Agile &amp; Innovation'
   assert_contains "$en" 'Moving into AI'
   assert_not_contains "$en" 'Développeur'
   assert_contains "$fr" 'href="https://www.linkedin.com/in/geoffrey-etwein/"'
