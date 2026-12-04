@@ -27,6 +27,14 @@
     </div>
   </section>
   <div class="frise">
+    {{- /* Pictogramme unique : les dessins sont superposés, le CSS n'affiche que celui de l'époque à l'écran.
+         Sans prise en charge par le navigateur, il reste caché et chaque chapitre montre son dessin. */}}
+    <div class="frise__picto" aria-hidden="true">
+      {{- range $chapitres }}
+      <div class="picto picto--{{ .id }}">{{ partial "parcours/illustration.html" .id }}</div>
+      {{- end }}
+    </div>
+    <div class="frise__chapitres">
     {{- range $chapitres }}
     <section class="chapitre" id="{{ .id }}" aria-labelledby="titre-{{ .id }}">
       <div class="chapitre__image">{{ partial "parcours/illustration.html" .id }}</div>
@@ -46,6 +54,7 @@
       </div>
     </section>
     {{- end }}
+    </div>
   </div>
   {{- with hugo.Data.parcours.certifications }}
   <section class="certifications" aria-labelledby="certifs">

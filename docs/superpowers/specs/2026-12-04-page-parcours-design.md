@@ -84,6 +84,15 @@ Les textes viennent des CV de base « CV Geoffrey Etwein FR - IA.docx » et « E
 - **Tests** à ajouter dans `tests/run.sh` : les deux pages existent ; aucune chaîne de la liste privée n'apparaît dans le dépôt ni dans le site (test `test_fuites` existant, liste complétée) ; chaque chapitre a ses textes FR et EN et une illustration existante ; aucun `<script>` ni attribut `style=`.
 - **Ton** : français naturel ; anglais de niveau C1 d'un francophone, simple et direct.
 
+## Révision du 2026-12-04 : un seul pictogramme
+
+Après avoir vu la page, Geoffrey a demandé un seul pictogramme, fixé à côté de la frise, qui change selon l'époque à l'écran, au lieu d'un dessin par chapitre.
+
+- Réalisation en CSS seul (animations liées au défilement : `view-timeline`, `timeline-scope`, `animation-timeline`), pour garder la règle « aucun JavaScript ». Option avec script écartée par Geoffrey : elle exigeait d'assouplir la CSP.
+- Le pictogramme est collé à 30 % de la hauteur de l'écran sur ordinateur, en haut à gauche de la frise sur mobile. L'époque active est celle qui passe à 40 % de la hauteur de l'écran ; avant la frise, le premier dessin est affiché, après, le dernier reste.
+- Repli : navigateurs sans cette fonction (Firefox au moment de l'écriture) et personnes qui demandent moins d'animations (`prefers-reduced-motion`) : le pictogramme est caché et chaque chapitre montre son dessin, comme dans la première version.
+- Ajouter un chapitre demande aussi deux lignes dans `static/css/site.css` (son nom dans `timeline-scope` et ses deux règles) ; un test le vérifie.
+
 ## Période juillet 2024 – août 2025
 
 Les CV adaptés la présentent comme « Développement de compétences », sans parler d'IA. Sur cette page, Geoffrey a choisi (2026-12-04) de l'intégrer au chapitre 7 « Cap sur l'IA », avec ses projets IA (n8n, agents, Claude, Mistral) et ses certifications de l'époque.

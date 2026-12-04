@@ -352,11 +352,21 @@ test_parcours() {
   l1998="$( (grep -n '1998' "$fr" 2>/dev/null || true) | head -1 | cut -d: -f1)"
   lia="$( (grep -n 'id="ia"' "$fr" 2>/dev/null || true) | head -1 | cut -d: -f1)"
   { [ -n "$l1998" ] && [ -n "$lia" ] && [ "$l1998" -lt "$lia" ]; } || fail "parcours : ordre chronologique"
-  # Illustrations : 7 chapitres + le robot de l'en-tête, couleurs par CSS uniquement.
-  assert_count "$fr" 'class="illustration"' 8
-  assert_count "$fr" 'aria-hidden="true"' 8
+  # Illustrations : le robot de l'en-tête, un pictogramme unique à côté de la frise (7 dessins
+  # superposés, un seul visible selon l'époque à l'écran), et un dessin par chapitre en repli.
+  assert_count "$fr" 'class="illustration"' 15
+  assert_count "$fr" 'class="picto picto--' 7
+  assert_count "$fr" 'class="frise__picto" aria-hidden="true"' 1
   assert_not_contains "$fr" '<style'
-  assert_contains "$OUT/css/site.css" 'position: sticky'
+  local css="$OUT/css/site.css" id
+  assert_contains "$css" 'position: sticky'
+  assert_contains "$css" '@supports (animation-timeline: --x) and (timeline-scope: --x)'
+  # Chaque chapitre a sa ligne de temps de défilement et le pictogramme qui la suit.
+  for id in $(sed -n 's/^  - id: *//p' "$ROOT/data/parcours.yaml"); do
+    assert_contains "$css" "#$id { view-timeline-name: --t-$id; }"
+    assert_contains "$css" ".picto--$id { animation-timeline: --t-$id; }"
+    assert_contains "$css" "--t-$id"
+  done
   local hex
   hex="$(grep -l '#[0-9a-fA-F]\{3,6\}' "$ROOT"/assets/parcours/*.svg 2>/dev/null || true)"
   [ -z "$hex" ] || fail "parcours : couleur en dur dans $hex"
